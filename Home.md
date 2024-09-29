@@ -41,9 +41,9 @@ Reference station supports only temperature measurement using PT1000. Normal sta
 In case of debuging, macro DEBUG shall be enabled for serial output into the console. In case of release binary, this macro should never be enabled.
  
 ## Behaviour
-After power up void setup() is called. In this function modules, sensors and LMIC library including various of callout functions mentioned below.
+After powering up the station, void setup() is being called first. In this function modules, sensors and LMIC library including various of callout functions mentioned below.
 
-After setup() function is finished, void loop() is called, this functions contains call to function os_runloop_once(). This function is responsible for activating functionality within LMIC library.
+After setup() function is finished, void loop() is called, this functions contains call to function os_runloop_once(). This function is responsible for activating functionality within the LMIC library.
 
 **NOTE: loop() function shall not contain any heavy logic as LMIC library is very sensitive to timing issues.**
 
@@ -52,3 +52,18 @@ Following callout functions are available:
 * void do_send(osjob_t *j) - Main handler of data transmission to gateway (TX).
 * void rx_callback(void *pUserData, u1_t port, const u1_t *pMessage, size_t nMessage) - Main handler of received data (RX) from TTN.
  
+# TTN setup
+Register/login to [TTN](https://www.thethingsnetwork.org/) and access console. Within the console you need to create new application under which devices will be registered.
+
+## device registration
+In order to create new device, you need to manually specify these settings:
+NOTE: It is important to select correct bandwidth and LoRaWAN specification. Otherwise end device might not function properly or not at all.
+
+![image](https://github.com/user-attachments/assets/ae54efe8-5d71-4540-ba99-cf7c749acaca)
+
+Advanced settings:
+
+![image](https://github.com/user-attachments/assets/ff9f82c9-b681-4ece-8a82-b9c768a03fdc)
+
+Under advanced settings, ABP activation method needs to be selected together with Class A. 
+Also it is recommended to check "skip registration on Join Server" for development purposes.
