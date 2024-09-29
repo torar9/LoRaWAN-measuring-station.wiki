@@ -222,6 +222,27 @@ TTN supports various methods of getting data from end devices to server:
 Currently Node-RED palette is already prepared for accessing data from TTN.
 [Node-RED](  Node-RED is a programming tool) for making quickly easy solutions of IoT appplications.
 
-The fastest and most convenient way to setup Node-RED is through docker-compose:
+The fastest and most convenient way to setup Node-RED is through [Docker-compose](https://nodered.org/docs/getting-started/docker).
 
 I recommend to use [Portainer](https://docs.portainer.io/start/install-ce/server/docker) for container management.
+
+In default configuration Node-RED is accessible on http://[Server-IP]:1880/
+
+Before importing palette you need to install node-red-contrib-postgresql pallete:
+![image](https://github.com/user-attachments/assets/1b9b2dec-ea9c-42f3-a125-1614a80f50ff)
+
+
+After palette is installed you can import flow:
+
+go to  menu -> import and import [.json](https://github.com/torar9/LoRaWAN-measuring-station/blob/main/docs/node_red_adafruit_flow.json) file with flow.
+
+![image](https://github.com/user-attachments/assets/6fe493b4-34aa-46e1-9e42-30cc237e0ed7)
+
+![image](https://github.com/user-attachments/assets/de4c2061-b801-4dce-97d7-9332f29b8cff)
+
+Imported flow:
+
+![image](https://github.com/user-attachments/assets/f806a6cc-b40b-4669-a30f-2f3d524adf29)
+
+Please note that imported flow needs to be configured before usage. TTN login needs to be setup and PostgreSQL database needs to be setup.
+Example of PostgreSQL database can be found [here](https://github.com/torar9/OSU-LoRa-Station/blob/main/docs/ou-stations-export.pgsql).
