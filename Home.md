@@ -33,11 +33,22 @@ Next open project
 * platformio.init - main project configuration, contains library dependencies, compilation flags etc.
 
 ![image](https://github.com/user-attachments/assets/b59c28d4-031f-4308-92e7-96e64e18e931)
-## Behaviour
+## Compilation
 Measuring station can be compiled as either reference or normal station. Whatever or not reference station is used depends on value of macro REFERENCE found in config.hpp.
 
 Reference station supports only temperature measurement using PT1000. Normal station supports HTU21DF and Sensirion SPS30 but does not support PT1000.
 
+In case of debuging, macro DEBUG shall be enabled for serial output into the console. In case of release binary, this macro should never be enabled.
+ 
+## Behaviour
+After power up void setup() is called. In this function modules, sensors and LMIC library including various of callout functions mentioned below.
 
+After setup() function is finished, void loop() is called, this functions contains call to function os_runloop_once(). This function is responsible for activating functionality within LMIC library.
 
+**NOTE: loop() function shall not contain any heavy logic as LMIC library is very sensitive to timing issues.**
 
+Following callout functions are available:
+* void event_callback(void *pUserData, ev_t ev) - This functions is main handler of events including setup for next round of transimision.
+* void do_send(osjob_t *j) - Main handler of data transmission to gateway (TX).
+* void rx_callback(void *pUserData, u1_t port, const u1_t *pMessage, size_t nMessage) - Main handler of received data (RX) from TTN.
+ 
